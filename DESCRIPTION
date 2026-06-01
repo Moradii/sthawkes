@@ -1,0 +1,24 @@
+Package: sthawkes
+Type: Package
+Title: Efficient simulation and inference for spatio-temporal Hawkes point processes
+Version: 0.1.0
+Authors@R: c(person("Omar", "Haddad", role = c("aut", "cph")),
+  person("Alba", "Bernabeu", role = c("aut", "cph")),
+  person("Jorge", "Mateu", role = c("aut", "ctb")),
+  person("Mehdi", "Moradi", role = c("aut", "cre"), email = "m2.moradi@yahoo.com", comment = c(ORCID = "0000-0003-3905-4498")))
+Description: Provides tools for simulation and parameter estimation of
+    univariate unmarked parametric spatio-temporal Hawkes point processes.
+    Simulation is available via the Parents-and-Offspring method and
+    Ogata's modified thinning algorithm (Ogata, 1981). Estimation is
+    available via maximum likelihood and the EM algorithm.
+License: GPL (>= 2)
+Encoding: UTF-8
+RoxygenNote: 7.3.2
+Imports:
+    Rcpp,
+    spatstat.geom,
+    ggplot2
+LinkingTo:
+    Rcpp,
+    RcppEigen
+NeedsCompilation: yes
