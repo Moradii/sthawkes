@@ -1,4 +1,3 @@
-#' @author Jane Doe \email{jane@@example.com}, John Smith \email{john@@example.com}
 #' @references
 #' Bernabeu, A., Zhuang, J., and Mateu, J. (2025). Spatio-temporal Hawkes point
 #' processes: A review. \emph{Journal of Agricultural, Biological and

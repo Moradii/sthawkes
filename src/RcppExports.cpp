@@ -11,6 +11,191 @@ Rcpp::Rostream<true>&  Rcpp::Rcout = Rcpp::Rcpp_cout_get();
 Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
+// cpp_calculate_P_ji
+Eigen::MatrixXd cpp_calculate_P_ji(const Eigen::VectorXd& ti_all, const Eigen::VectorXd& xi_all, const Eigen::VectorXd& yi_all, double mu_m, double a_m, double b_m, double sig_m);
+RcppExport SEXP _sthawkes_cpp_calculate_P_ji(SEXP ti_allSEXP, SEXP xi_allSEXP, SEXP yi_allSEXP, SEXP mu_mSEXP, SEXP a_mSEXP, SEXP b_mSEXP, SEXP sig_mSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const Eigen::VectorXd& >::type ti_all(ti_allSEXP);
+    Rcpp::traits::input_parameter< const Eigen::VectorXd& >::type xi_all(xi_allSEXP);
+    Rcpp::traits::input_parameter< const Eigen::VectorXd& >::type yi_all(yi_allSEXP);
+    Rcpp::traits::input_parameter< double >::type mu_m(mu_mSEXP);
+    Rcpp::traits::input_parameter< double >::type a_m(a_mSEXP);
+    Rcpp::traits::input_parameter< double >::type b_m(b_mSEXP);
+    Rcpp::traits::input_parameter< double >::type sig_m(sig_mSEXP);
+    rcpp_result_gen = Rcpp::wrap(cpp_calculate_P_ji(ti_all, xi_all, yi_all, mu_m, a_m, b_m, sig_m));
+    return rcpp_result_gen;
+END_RCPP
+}
+// cpp_precompute_for_EM
+Rcpp::List cpp_precompute_for_EM(const Eigen::MatrixXd& P_matrix, const Eigen::VectorXd& ti_all, const Eigen::VectorXd& xi_all, const Eigen::VectorXd& yi_all, double t_end, double bound_X1, double bound_X2, double bound_Y1, double bound_Y2, double sig_m);
+RcppExport SEXP _sthawkes_cpp_precompute_for_EM(SEXP P_matrixSEXP, SEXP ti_allSEXP, SEXP xi_allSEXP, SEXP yi_allSEXP, SEXP t_endSEXP, SEXP bound_X1SEXP, SEXP bound_X2SEXP, SEXP bound_Y1SEXP, SEXP bound_Y2SEXP, SEXP sig_mSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const Eigen::MatrixXd& >::type P_matrix(P_matrixSEXP);
+    Rcpp::traits::input_parameter< const Eigen::VectorXd& >::type ti_all(ti_allSEXP);
+    Rcpp::traits::input_parameter< const Eigen::VectorXd& >::type xi_all(xi_allSEXP);
+    Rcpp::traits::input_parameter< const Eigen::VectorXd& >::type yi_all(yi_allSEXP);
+    Rcpp::traits::input_parameter< double >::type t_end(t_endSEXP);
+    Rcpp::traits::input_parameter< double >::type bound_X1(bound_X1SEXP);
+    Rcpp::traits::input_parameter< double >::type bound_X2(bound_X2SEXP);
+    Rcpp::traits::input_parameter< double >::type bound_Y1(bound_Y1SEXP);
+    Rcpp::traits::input_parameter< double >::type bound_Y2(bound_Y2SEXP);
+    Rcpp::traits::input_parameter< double >::type sig_m(sig_mSEXP);
+    rcpp_result_gen = Rcpp::wrap(cpp_precompute_for_EM(P_matrix, ti_all, xi_all, yi_all, t_end, bound_X1, bound_X2, bound_Y1, bound_Y2, sig_m));
+    return rcpp_result_gen;
+END_RCPP
+}
+// cpp_update_mu
+double cpp_update_mu(const Eigen::MatrixXd& P_matrix, double T_area, double X_area, double Y_area);
+RcppExport SEXP _sthawkes_cpp_update_mu(SEXP P_matrixSEXP, SEXP T_areaSEXP, SEXP X_areaSEXP, SEXP Y_areaSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const Eigen::MatrixXd& >::type P_matrix(P_matrixSEXP);
+    Rcpp::traits::input_parameter< double >::type T_area(T_areaSEXP);
+    Rcpp::traits::input_parameter< double >::type X_area(X_areaSEXP);
+    Rcpp::traits::input_parameter< double >::type Y_area(Y_areaSEXP);
+    rcpp_result_gen = Rcpp::wrap(cpp_update_mu(P_matrix, T_area, X_area, Y_area));
+    return rcpp_result_gen;
+END_RCPP
+}
+// cpp_update_a
+double cpp_update_a(double sum_sum_P, const Eigen::VectorXd& G_sigma, const Eigen::VectorXd& t_end_t_j, double b_m);
+RcppExport SEXP _sthawkes_cpp_update_a(SEXP sum_sum_PSEXP, SEXP G_sigmaSEXP, SEXP t_end_t_jSEXP, SEXP b_mSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< double >::type sum_sum_P(sum_sum_PSEXP);
+    Rcpp::traits::input_parameter< const Eigen::VectorXd& >::type G_sigma(G_sigmaSEXP);
+    Rcpp::traits::input_parameter< const Eigen::VectorXd& >::type t_end_t_j(t_end_t_jSEXP);
+    Rcpp::traits::input_parameter< double >::type b_m(b_mSEXP);
+    rcpp_result_gen = Rcpp::wrap(cpp_update_a(sum_sum_P, G_sigma, t_end_t_j, b_m));
+    return rcpp_result_gen;
+END_RCPP
+}
+// cpp_b_update_objective
+double cpp_b_update_objective(double b_candidate, double sum_sum_P, double sum_sum_P_ti_tj, const Eigen::VectorXd& G_sigma, const Eigen::VectorXd& t_end_t_j, double a_m);
+RcppExport SEXP _sthawkes_cpp_b_update_objective(SEXP b_candidateSEXP, SEXP sum_sum_PSEXP, SEXP sum_sum_P_ti_tjSEXP, SEXP G_sigmaSEXP, SEXP t_end_t_jSEXP, SEXP a_mSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< double >::type b_candidate(b_candidateSEXP);
+    Rcpp::traits::input_parameter< double >::type sum_sum_P(sum_sum_PSEXP);
+    Rcpp::traits::input_parameter< double >::type sum_sum_P_ti_tj(sum_sum_P_ti_tjSEXP);
+    Rcpp::traits::input_parameter< const Eigen::VectorXd& >::type G_sigma(G_sigmaSEXP);
+    Rcpp::traits::input_parameter< const Eigen::VectorXd& >::type t_end_t_j(t_end_t_jSEXP);
+    Rcpp::traits::input_parameter< double >::type a_m(a_mSEXP);
+    rcpp_result_gen = Rcpp::wrap(cpp_b_update_objective(b_candidate, sum_sum_P, sum_sum_P_ti_tj, G_sigma, t_end_t_j, a_m));
+    return rcpp_result_gen;
+END_RCPP
+}
+// cpp_sigma_update_objective
+double cpp_sigma_update_objective(double sig_candidate, double sum_sum_P, double sum_sum_P_xij_yij, const Eigen::VectorXd& t_end_t_j, const Eigen::VectorXd& xi_all, const Eigen::VectorXd& yi_all, double bound_X1, double bound_X2, double bound_Y1, double bound_Y2, double a_m, double b_m);
+RcppExport SEXP _sthawkes_cpp_sigma_update_objective(SEXP sig_candidateSEXP, SEXP sum_sum_PSEXP, SEXP sum_sum_P_xij_yijSEXP, SEXP t_end_t_jSEXP, SEXP xi_allSEXP, SEXP yi_allSEXP, SEXP bound_X1SEXP, SEXP bound_X2SEXP, SEXP bound_Y1SEXP, SEXP bound_Y2SEXP, SEXP a_mSEXP, SEXP b_mSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< double >::type sig_candidate(sig_candidateSEXP);
+    Rcpp::traits::input_parameter< double >::type sum_sum_P(sum_sum_PSEXP);
+    Rcpp::traits::input_parameter< double >::type sum_sum_P_xij_yij(sum_sum_P_xij_yijSEXP);
+    Rcpp::traits::input_parameter< const Eigen::VectorXd& >::type t_end_t_j(t_end_t_jSEXP);
+    Rcpp::traits::input_parameter< const Eigen::VectorXd& >::type xi_all(xi_allSEXP);
+    Rcpp::traits::input_parameter< const Eigen::VectorXd& >::type yi_all(yi_allSEXP);
+    Rcpp::traits::input_parameter< double >::type bound_X1(bound_X1SEXP);
+    Rcpp::traits::input_parameter< double >::type bound_X2(bound_X2SEXP);
+    Rcpp::traits::input_parameter< double >::type bound_Y1(bound_Y1SEXP);
+    Rcpp::traits::input_parameter< double >::type bound_Y2(bound_Y2SEXP);
+    Rcpp::traits::input_parameter< double >::type a_m(a_mSEXP);
+    Rcpp::traits::input_parameter< double >::type b_m(b_mSEXP);
+    rcpp_result_gen = Rcpp::wrap(cpp_sigma_update_objective(sig_candidate, sum_sum_P, sum_sum_P_xij_yij, t_end_t_j, xi_all, yi_all, bound_X1, bound_X2, bound_Y1, bound_Y2, a_m, b_m));
+    return rcpp_result_gen;
+END_RCPP
+}
+// cpp_g_matrix
+Eigen::MatrixXd cpp_g_matrix(const Eigen::MatrixXd& x, const Eigen::MatrixXd& y, double sig);
+RcppExport SEXP _sthawkes_cpp_g_matrix(SEXP xSEXP, SEXP ySEXP, SEXP sigSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const Eigen::MatrixXd& >::type x(xSEXP);
+    Rcpp::traits::input_parameter< const Eigen::MatrixXd& >::type y(ySEXP);
+    Rcpp::traits::input_parameter< double >::type sig(sigSEXP);
+    rcpp_result_gen = Rcpp::wrap(cpp_g_matrix(x, y, sig));
+    return rcpp_result_gen;
+END_RCPP
+}
+// cpp_h_matrix
+Eigen::MatrixXd cpp_h_matrix(const Eigen::MatrixXd& t, double b);
+RcppExport SEXP _sthawkes_cpp_h_matrix(SEXP tSEXP, SEXP bSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const Eigen::MatrixXd& >::type t(tSEXP);
+    Rcpp::traits::input_parameter< double >::type b(bSEXP);
+    rcpp_result_gen = Rcpp::wrap(cpp_h_matrix(t, b));
+    return rcpp_result_gen;
+END_RCPP
+}
+// cpp_intensity_vect
+Eigen::VectorXd cpp_intensity_vect(const Eigen::VectorXd& t, const Eigen::VectorXd& x, const Eigen::VectorXd& y, const Eigen::VectorXd& hist_t, const Eigen::VectorXd& hist_x, const Eigen::VectorXd& hist_y, double mu, double a, double b, double sig);
+RcppExport SEXP _sthawkes_cpp_intensity_vect(SEXP tSEXP, SEXP xSEXP, SEXP ySEXP, SEXP hist_tSEXP, SEXP hist_xSEXP, SEXP hist_ySEXP, SEXP muSEXP, SEXP aSEXP, SEXP bSEXP, SEXP sigSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const Eigen::VectorXd& >::type t(tSEXP);
+    Rcpp::traits::input_parameter< const Eigen::VectorXd& >::type x(xSEXP);
+    Rcpp::traits::input_parameter< const Eigen::VectorXd& >::type y(ySEXP);
+    Rcpp::traits::input_parameter< const Eigen::VectorXd& >::type hist_t(hist_tSEXP);
+    Rcpp::traits::input_parameter< const Eigen::VectorXd& >::type hist_x(hist_xSEXP);
+    Rcpp::traits::input_parameter< const Eigen::VectorXd& >::type hist_y(hist_ySEXP);
+    Rcpp::traits::input_parameter< double >::type mu(muSEXP);
+    Rcpp::traits::input_parameter< double >::type a(aSEXP);
+    Rcpp::traits::input_parameter< double >::type b(bSEXP);
+    Rcpp::traits::input_parameter< double >::type sig(sigSEXP);
+    rcpp_result_gen = Rcpp::wrap(cpp_intensity_vect(t, x, y, hist_t, hist_x, hist_y, mu, a, b, sig));
+    return rcpp_result_gen;
+END_RCPP
+}
+// cpp_double_integral_of_g_vect
+Eigen::ArrayXd cpp_double_integral_of_g_vect(double bound_X1, double bound_X2, double bound_Y1, double bound_Y2, const Eigen::VectorXd& xstar, const Eigen::VectorXd& ystar, double sig);
+RcppExport SEXP _sthawkes_cpp_double_integral_of_g_vect(SEXP bound_X1SEXP, SEXP bound_X2SEXP, SEXP bound_Y1SEXP, SEXP bound_Y2SEXP, SEXP xstarSEXP, SEXP ystarSEXP, SEXP sigSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< double >::type bound_X1(bound_X1SEXP);
+    Rcpp::traits::input_parameter< double >::type bound_X2(bound_X2SEXP);
+    Rcpp::traits::input_parameter< double >::type bound_Y1(bound_Y1SEXP);
+    Rcpp::traits::input_parameter< double >::type bound_Y2(bound_Y2SEXP);
+    Rcpp::traits::input_parameter< const Eigen::VectorXd& >::type xstar(xstarSEXP);
+    Rcpp::traits::input_parameter< const Eigen::VectorXd& >::type ystar(ystarSEXP);
+    Rcpp::traits::input_parameter< double >::type sig(sigSEXP);
+    rcpp_result_gen = Rcpp::wrap(cpp_double_integral_of_g_vect(bound_X1, bound_X2, bound_Y1, bound_Y2, xstar, ystar, sig));
+    return rcpp_result_gen;
+END_RCPP
+}
+// cpp_log_likelihood
+double cpp_log_likelihood(const Rcpp::NumericVector& t, const Rcpp::NumericVector& x, const Rcpp::NumericVector& y, const Rcpp::NumericVector& t_region, const Rcpp::NumericVector& xrange, const Rcpp::NumericVector& yrange, double mu, double a, double b, double sig);
+RcppExport SEXP _sthawkes_cpp_log_likelihood(SEXP tSEXP, SEXP xSEXP, SEXP ySEXP, SEXP t_regionSEXP, SEXP xrangeSEXP, SEXP yrangeSEXP, SEXP muSEXP, SEXP aSEXP, SEXP bSEXP, SEXP sigSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const Rcpp::NumericVector& >::type t(tSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::NumericVector& >::type x(xSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::NumericVector& >::type y(ySEXP);
+    Rcpp::traits::input_parameter< const Rcpp::NumericVector& >::type t_region(t_regionSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::NumericVector& >::type xrange(xrangeSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::NumericVector& >::type yrange(yrangeSEXP);
+    Rcpp::traits::input_parameter< double >::type mu(muSEXP);
+    Rcpp::traits::input_parameter< double >::type a(aSEXP);
+    Rcpp::traits::input_parameter< double >::type b(bSEXP);
+    Rcpp::traits::input_parameter< double >::type sig(sigSEXP);
+    rcpp_result_gen = Rcpp::wrap(cpp_log_likelihood(t, x, y, t_region, xrange, yrange, mu, a, b, sig));
+    return rcpp_result_gen;
+END_RCPP
+}
 // cpp_ar_algorithm
 List cpp_ar_algorithm(double mu_constant, bool is_mu_function, Function mu_fn, double mu_max, std::vector<std::string> kernel, NumericVector params, NumericMatrix poly, NumericVector t_region, bool poly_is_rectangle, double buffer_xmin, double buffer_xmax, double buffer_ymin, double buffer_ymax, NumericVector past_t, NumericVector past_x, NumericVector past_y);
 RcppExport SEXP _sthawkes_cpp_ar_algorithm(SEXP mu_constantSEXP, SEXP is_mu_functionSEXP, SEXP mu_fnSEXP, SEXP mu_maxSEXP, SEXP kernelSEXP, SEXP paramsSEXP, SEXP polySEXP, SEXP t_regionSEXP, SEXP poly_is_rectangleSEXP, SEXP buffer_xminSEXP, SEXP buffer_xmaxSEXP, SEXP buffer_yminSEXP, SEXP buffer_ymaxSEXP, SEXP past_tSEXP, SEXP past_xSEXP, SEXP past_ySEXP) {
@@ -84,6 +269,17 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
+    {"_sthawkes_cpp_calculate_P_ji", (DL_FUNC) &_sthawkes_cpp_calculate_P_ji, 7},
+    {"_sthawkes_cpp_precompute_for_EM", (DL_FUNC) &_sthawkes_cpp_precompute_for_EM, 10},
+    {"_sthawkes_cpp_update_mu", (DL_FUNC) &_sthawkes_cpp_update_mu, 4},
+    {"_sthawkes_cpp_update_a", (DL_FUNC) &_sthawkes_cpp_update_a, 4},
+    {"_sthawkes_cpp_b_update_objective", (DL_FUNC) &_sthawkes_cpp_b_update_objective, 6},
+    {"_sthawkes_cpp_sigma_update_objective", (DL_FUNC) &_sthawkes_cpp_sigma_update_objective, 12},
+    {"_sthawkes_cpp_g_matrix", (DL_FUNC) &_sthawkes_cpp_g_matrix, 3},
+    {"_sthawkes_cpp_h_matrix", (DL_FUNC) &_sthawkes_cpp_h_matrix, 2},
+    {"_sthawkes_cpp_intensity_vect", (DL_FUNC) &_sthawkes_cpp_intensity_vect, 10},
+    {"_sthawkes_cpp_double_integral_of_g_vect", (DL_FUNC) &_sthawkes_cpp_double_integral_of_g_vect, 7},
+    {"_sthawkes_cpp_log_likelihood", (DL_FUNC) &_sthawkes_cpp_log_likelihood, 10},
     {"_sthawkes_cpp_ar_algorithm", (DL_FUNC) &_sthawkes_cpp_ar_algorithm, 16},
     {"_sthawkes_cpp_po_algorithm", (DL_FUNC) &_sthawkes_cpp_po_algorithm, 7},
     {"_sthawkes_cpp_is_point_in_poly", (DL_FUNC) &_sthawkes_cpp_is_point_in_poly, 4},

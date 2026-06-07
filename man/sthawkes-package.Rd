@@ -4,7 +4,7 @@
 \name{sthawkes-package}
 \alias{sthawkes}
 \alias{sthawkes-package}
-\title{sthawkes: Efficient simulation and inference for spatio-temporal Hawkes point processes}
+\title{sthawkes: Efficient Simulation and Inference for Spatio-Temporal Hawkes Point Processes}
 \description{
 Provides tools for simulation and parameter estimation of univariate unmarked parametric spatio-temporal Hawkes point processes. Simulation is available via the Parents-and-Offspring method and Ogata's modified thinning algorithm (Ogata, 1981). Estimation is available via maximum likelihood and the EM algorithm.
 }
@@ -19,6 +19,14 @@ provided a useful reference point during development.
 \url{https://github.com/sandialabs/stpphawkes}
 }
 \author{
-Jane Doe \email{jane@example.com}, John Smith \email{john@example.com}
+\strong{Maintainer}: Mehdi Moradi \email{m2.moradi@yahoo.com} (\href{https://orcid.org/0000-0003-3905-4498}{ORCID})
+
+Authors:
+\itemize{
+  \item Omar Haddad [copyright holder]
+  \item Alba Bernabeu [copyright holder]
+  \item Jorge Mateu [contributor]
+}
+
 }
 \keyword{internal}
