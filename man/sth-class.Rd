@@ -105,6 +105,8 @@ print(obj)
 summary(obj)
 }
 \seealso{
-\code{\link{plot.sth}} for visualisation, \code{\link{st_volume}}
-  for the spatio-temporal volume, \code{\link{rsthawkes}} for simulation.
+\code{\link{plot.sth}} for visualisation. \cr
+\code{\link{st_volume}} for the spatio-temporal volume. \cr
+\code{\link{rsthawkes}} for simulation. \cr
+\code{\link{stppm.sth}} for parameter estimation. \cr
 }

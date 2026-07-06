@@ -1,7 +1,7 @@
 Package: sthawkes
 Type: Package
 Title: Efficient Simulation and Inference for Spatio-Temporal Hawkes Point Processes
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: c(person("Omar", "Haddad", role = c("aut", "cph")),
   person("Alba", "Bernabeu", role = c("aut", "cph")),
   person("Jorge", "Mateu", role = c("aut", "ctb")),

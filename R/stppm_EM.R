@@ -14,11 +14,11 @@ NULL
                       bound_X1, bound_X2,
                       bound_Y1, bound_Y2,
                       initval_internal,
-                      max_iter = 10000,
-                      verbose = TRUE,
-                      tol = 1e-5,
-                      uniroot_tolerance = 1e-5,
-                      optimize_tolerance = 1e-5) {
+                      max_iter,
+                      verbose,
+                      EM_reltol,
+                      uniroot_tolerance,
+                      optimize_tolerance) {
 
   n <- length(t)
 
@@ -200,7 +200,7 @@ NULL
     relative_delta_params <- ifelse(delta_params == 0, 0, delta_params / abs(params_old))
     # The usage of ifelse here is to prevent getting NaNs resulting from 0/0.
 
-    if (all(relative_delta_params < tol)) {
+    if (all(relative_delta_params < EM_reltol)) {
       if (verbose) cat(sprintf("Converged at iteration %d.\n", m))
       break
     }

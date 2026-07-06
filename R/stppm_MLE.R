@@ -11,9 +11,10 @@ NULL
 .stppm_MLE <- function(t, x, y,
                        t_region, s_region,
                        initval_internal,
-                       max_iter = 10000,
-                       verbose = TRUE,
-                       optimization_method = "Nelder-Mead") {
+                       max_iter,
+                       verbose,
+                       MLE_optimization_method,
+                       MLE_reltol) {
 
   ###---/// Log-likelihood wrapper ///---####
   # Compute a reference log-likelihood value to set a dynamic upper bound for the
@@ -49,7 +50,7 @@ NULL
 
   ###---/// Optimisation ///---####
 
-  if (optimization_method == "fletcher_powell") {
+  if (MLE_optimization_method == "fletcher_powell") {
     temp_fp <- fletcher_powell(
       x0      = initval_internal,
       f       = fn,
@@ -62,8 +63,8 @@ NULL
     temp <- optim(
       par     = initval_internal,
       fn      = fn,
-      method  = optimization_method,
-      control = list(trace = FALSE, maxit = max_iter)
+      method  = MLE_optimization_method,
+      control = list(trace = FALSE, maxit = max_iter, reltol = MLE_reltol)
     )
   }
 

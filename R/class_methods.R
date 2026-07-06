@@ -15,7 +15,7 @@ utils::globalVariables(c("y", "generation_f"))
 
 
 #############################################################.
-# sth class: constructor and main documentation ----
+# sth class: constructor + main documentation ----
 #############################################################.
 
 
@@ -71,8 +71,13 @@ utils::globalVariables(c("y", "generation_f"))
 #' print(obj)
 #' summary(obj)
 #' @return \code{as.sth}: an object of class \code{sth}.
-#' @seealso \code{\link{plot.sth}} for visualisation, \code{\link{st_volume}}
-#'   for the spatio-temporal volume, \code{\link{rsthawkes}} for simulation.
+#'
+#' @seealso
+#' \code{\link{plot.sth}} for visualisation. \cr
+#' \code{\link{st_volume}} for the spatio-temporal volume. \cr
+#' \code{\link{rsthawkes}} for simulation. \cr
+#' \code{\link{stppm.sth}} for parameter estimation. \cr
+#'
 #' @export
 as.sth <- function(x, t_region, s_region, kernel = NULL, params = NULL, mu = NULL, simulation_method = NULL) {
 
@@ -446,7 +451,8 @@ print.summary.sth <- function(x, ...) {
 #'
 #' @return A \code{ggplot} object.
 #'
-#' @seealso \code{\link{print.sth}} for a text summary.
+#' @seealso \code{\link{print.sth}} for a text summary and \code{\link{summary.sth}}
+#' for summary statistics.
 #'
 #' @export
 plot.sth <- function(x, generations = FALSE, facet = FALSE,

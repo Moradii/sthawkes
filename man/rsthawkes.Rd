@@ -49,10 +49,10 @@ by an optimization using the "L-BFGS-B" option of \code{optim}.}
 }
 \value{
 An object of class \code{sth} (a data frame with additional
-  attributes) with columns \code{t}, \code{x}, \code{y}, and
-  \code{generation} (the latter is \code{NA} for method \code{"AR"}).
-  Attributes include \code{t_region}, \code{s_region}, \code{kernel},
-  \code{params}, and \code{mu}.
+attributes) with columns \code{t}, \code{x}, \code{y}, and
+\code{generation} (the latter is \code{NA} for method \code{"AR"}).
+Attributes include \code{t_region}, \code{s_region}, \code{kernel},
+\code{params}, and \code{mu}.
 }
 \description{
 Generates a realisation of a spatio-temporal Hawkes point process using
@@ -126,6 +126,8 @@ Ogata, Y. (1981). On Lewis' simulation method for point processes.
 \url{https://doi.org/10.1109/TIT.1981.1056305}
 }
 \seealso{
-\code{\link{plot.sth}}, \code{\link{print.sth}} for visualisation and
+\code{\link{stppm.sth}} for parameter estimation. \cr
+\code{\link{plot.sth}},
+\code{\link{print.sth}}, \code{\link{summary.sth}} for visualisation and
 summary of the output.
 }

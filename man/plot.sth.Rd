@@ -70,5 +70,6 @@ plot(sim, generations = TRUE, facet = TRUE)
 
 }
 \seealso{
-\code{\link{print.sth}} for a text summary.
+\code{\link{print.sth}} for a text summary and \code{\link{summary.sth}}
+for summary statistics.
 }

@@ -26,6 +26,7 @@
 #'   and for non-constant \code{mu} in both \code{"PO"} and \code{"AR"}. If \code{NULL},
 #'   an upper bound is estimated when necessary with a 20x20 grid search followed
 #'   by an optimization using the "L-BFGS-B" option of \code{optim}.
+#'
 #' @details
 #' Two simulation methods are available. The Parents-and-Offspring method
 #' (\code{"PO"}) simulates the process by explicitly constructing the
@@ -39,6 +40,28 @@
 #' direction), retaining only events that fall inside \code{s_region} in the
 #' final output. Temporal edge effects can be mitigated manually via
 #' \code{past_points}.
+#'
+#' @return An object of class \code{sth} (a data frame with additional
+#' attributes) with columns \code{t}, \code{x}, \code{y}, and
+#' \code{generation} (the latter is \code{NA} for method \code{"AR"}).
+#' Attributes include \code{t_region}, \code{s_region}, \code{kernel},
+#' \code{params}, and \code{mu}.
+#'
+#' @references
+#' Bernabeu, A., Zhuang, J., and Mateu, J. (2025). Spatio-temporal Hawkes point
+#' processes: A review. \emph{Journal of Agricultural, Biological and
+#' Environmental Statistics}, 30(1), 89--119.
+#' \url{https://doi.org/10.1007/s13253-024-00653-7}
+#'
+#' Ogata, Y. (1981). On Lewis' simulation method for point processes.
+#' \emph{IEEE Transactions on Information Theory}, 27(1), 23--31.
+#' \url{https://doi.org/10.1109/TIT.1981.1056305}
+#'
+#' @seealso
+#' \code{\link{stppm.sth}} for parameter estimation. \cr
+#' \code{\link{plot.sth}},
+#' \code{\link{print.sth}}, \code{\link{summary.sth}} for visualisation and
+#' summary of the output.
 #'
 #' @examples
 #' library(spatstat.geom)
@@ -82,30 +105,9 @@
 #'   past_points = past_points
 #' )
 #'
-#' @references
-#' Bernabeu, A., Zhuang, J., and Mateu, J. (2025). Spatio-temporal Hawkes point
-#' processes: A review. \emph{Journal of Agricultural, Biological and
-#' Environmental Statistics}, 30(1), 89--119.
-#' \url{https://doi.org/10.1007/s13253-024-00653-7}
-#'
-#' Ogata, Y. (1981). On Lewis' simulation method for point processes.
-#' \emph{IEEE Transactions on Information Theory}, 27(1), 23--31.
-#' \url{https://doi.org/10.1109/TIT.1981.1056305}
-#'
-#' @return An object of class \code{sth} (a data frame with additional
-#'   attributes) with columns \code{t}, \code{x}, \code{y}, and
-#'   \code{generation} (the latter is \code{NA} for method \code{"AR"}).
-#'   Attributes include \code{t_region}, \code{s_region}, \code{kernel},
-#'   \code{params}, and \code{mu}.
-#' @seealso
-#' \code{\link{plot.sth}}, \code{\link{print.sth}} for visualisation and
-#' summary of the output.
-#'
 #' @importFrom spatstat.geom vertices is.rectangle area.owin owin
 #' @importFrom Rcpp sourceCpp
 #' @export
-
-
 rsthawkes <- function(mu, kernel = c("exponential", "gaussian"), params,
                       t_region = NULL, s_region = NULL,
                       method = c("PO", "AR"),
@@ -317,6 +319,5 @@ rsthawkes <- function(mu, kernel = c("exponential", "gaussian"), params,
   check_sth(output_df)
   return(output_df)
 }
-
 
 

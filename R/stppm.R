@@ -1,5 +1,9 @@
 
-#' @rdname stppm.sth
+
+#' @title stppm
+#' @description Generic function for \code{\link{stppm.sth}}.
+#' @param pattern An object of class \code{sth}.
+#' @param ... Arguments passed to \code{\link{stppm.sth}}.
 #' @export
 stppm <- function(pattern, ...) UseMethod("stppm")
 
@@ -10,7 +14,8 @@ stppm <- function(pattern, ...) UseMethod("stppm")
 #' point pattern using maximum likelihood estimation (MLE) or the Expectation-Maximisation
 #' algorithm (EM).
 #'
-#' @param pattern An object of class \code{sth}.
+#' @param pattern An object of class \code{sth}. Its \code{s_region}
+#'   attribute must be an axis-aligned rectangle (see Details).
 #' @param method Estimation method: \code{"MLE"} (default) or \code{"EM"}.
 #'   \code{"INLA"} is planned for a future release.
 #' @param kernel An optional character vector that overrides \code{pattern}'s \code{kernel}
@@ -20,19 +25,48 @@ stppm <- function(pattern, ...) UseMethod("stppm")
 #'   \code{c(mu, k, alpha, sigma)}. If \code{NULL}, defaults are used.
 #' @param max_iter Maximum number of iterations for the optimization loops. Default
 #'   is \code{10000}.
-#' @param MLE_optimization_method Numerical optimization method used for MLE.
-#'   Default is \code{"Nelder-Mead"}. Ignored when \code{method = "EM"}.
 #' @param verbose Logical. If \code{TRUE} (default), prints progress during fitting.
-#' @param ... Additional arguments passed to the fitting method. For
-#'   \code{"EM"}: \code{tol}, \code{uniroot_tolerance},
-#'   \code{optimize_tolerance}.
+#' @param MLE_optimization_method Numerical optimization method used for MLE.
+#'   Default is \code{"Nelder-Mead"}. Available options: \code{"Nelder-Mead"},
+#'   \code{"BFGS"}, \code{"CG"}, \code{"L-BFGS-B"}, \code{"SANN"},
+#'   \code{"Brent"}, and \code{"fletcher_powell"} (see \code{\link{fletcher_powell}}).
+#'   The first six are passed to \code{\link[stats]{optim}}; see its documentation
+#'   for details on each method. Ignored when \code{method = "EM"}.
+#' @param MLE_reltol Relative convergence tolerance for the log-likelihood optimizer,
+#'   passed as \code{reltol} to \code{\link[stats]{optim}}. Only used when
+#'   \code{MLE_optimization_method} is not \code{"fletcher_powell"}. Default is
+#'   \code{sqrt(.Machine$double.eps)}. Ignored when \code{method = "EM"}.
+#' @param EM_reltol Relative convergence tolerance for the outer EM loop,
+#'   measured as the maximum relative change in parameters between iterations.
+#'   Default is \code{1e-5}. Ignored when \code{method = "MLE"}.
+#' @param uniroot_tolerance Tolerance for the root-finding step in the EM
+#'   M-step (used to update \code{alpha}). Default is \code{1e-5}. Ignored
+#'   when \code{method = "MLE"}.
+#' @param optimize_tolerance Tolerance for the scalar optimisation step in the
+#'   EM M-step (used to update \code{sigma}). Default is \code{1e-5}. Ignored
+#'   when \code{method = "MLE"}.
+#' @param ... Not used directly at the moment. Required for S3 method compatibility
+#'   with the \code{stppm} generic. All valid arguments are explicitly declared
+#'   above; passing unrecognized arguments will produce an error.
+#'
+#' @details
+#' \code{stppm} currently only supports an axis-aligned rectangular
+#' \code{s_region} (either a rectangular \code{spatstat.geom::owin} object,
+#' or a 2-column matrix forming an axis-aligned rectangle). Non-rectangular
+#' or polygonal observation windows are not yet supported for parameter
+#' estimation, even though they are supported for simulation via
+#' \code{\link{rsthawkes}}.
+#'
+#' When \code{MLE_optimization_method = "fletcher_powell"}, the internal
+#' convergence tolerance is fixed at \code{.Machine$double.eps^(2/3)} and
+#' cannot be controlled via \code{MLE_reltol}.
 #'
 #' @return A list containing estimated parameters, their log-likelihood (\code{loglik}),
 #'  and fitting diagnostics.
 #'
-#' @seealso \code{\link{rsthawkes}} for simulation,
-#'   \code{\link{plot.sth}}, \code{\link{print.sth}}, and \code{\link{summary.sth}}
-#'   for a summary of the input data.
+#' @seealso \code{\link{rsthawkes}} for simulation, \cr
+#'   \code{\link{plot.sth}}, \code{\link{print.sth}}, \code{\link{summary.sth}}
+#'   for visualisation and summary of the input data.
 #'
 #' @references
 #' Bernabeu, A., Zhuang, J., and Mateu, J. (2025). Spatio-temporal Hawkes point
@@ -40,13 +74,41 @@ stppm <- function(pattern, ...) UseMethod("stppm")
 #' Environmental Statistics}, 30(1), 89--119.
 #' \url{https://doi.org/10.1007/s13253-024-00653-7}
 #'
+#' @examples
+#' library(spatstat.geom)
+#'
+#' # Simulation
+#' sim <- rsthawkes(
+#'   mu = 0.15,
+#'   params = list(k = 0.5, alpha = 1, sigma = 0.1),
+#'   t_region = c(0, 10),
+#'   s_region = owin(xrange = c(-3, 3), yrange = c(-3, 3))
+#' )
+#'
+#' # Initial values
+#' initval <- c(mu = (length(sim$t)/st_volume(sim))/2,
+#'              k = 0.5,
+#'              alpha = 0.2,
+#'              sigma = 0.2)
+#' \donttest{
+#' # Fitting
+#' fit_mle <- stppm(sim, method = "MLE", initval = initval)
+#' fit_em  <- stppm(sim, method = "EM", initval = initval)
+#' }
 #' @export
 stppm.sth <- function(pattern, method = c("MLE", "EM", "INLA"),
                       kernel = NULL,
                       initval = NULL,
                       max_iter = 10000,
-                      MLE_optimization_method = "Nelder-Mead",
-                      verbose = TRUE, ...) {
+                      verbose = TRUE,
+                      MLE_optimization_method = c("Nelder-Mead", "BFGS", "CG",
+                                                  "L-BFGS-B", "SANN", "Brent",
+                                                  "fletcher_powell"),
+                      MLE_reltol = sqrt(.Machine$double.eps),
+                      EM_reltol = 1e-5,
+                      uniroot_tolerance = 1e-5,
+                      optimize_tolerance = 1e-5,
+                      ...) {
 
   ###---/// Input validation ///---####
 
@@ -91,16 +153,51 @@ stppm.sth <- function(pattern, method = c("MLE", "EM", "INLA"),
     stop("stppm currently only supports axis-aligned rectangular 's_region'.")
   }
 
-  if (method == "EM" && !missing(MLE_optimization_method)) {
-    warning("'MLE_optimization_method' is ignored when method = \"EM\".")
-  } else if (method == "MLE") {
-    valid_mle_methods <- c("Nelder-Mead", "BFGS", "CG", "L-BFGS-B",
-                           "SANN", "Brent", "fletcher_powell")
-    if (!MLE_optimization_method %in% valid_mle_methods) {
-      stop(paste0("'MLE_optimization_method' must be one of: ",
-                  paste(valid_mle_methods, collapse = ", ")))
+  if (method == "MLE") {
+    MLE_optimization_method <- match.arg(MLE_optimization_method)
+  }
+
+  # Warning if MLE-specific args are passed to EM or if EM-specific args are passed to MLE:
+  MLE_only_args <- c("MLE_optimization_method", "MLE_reltol")
+  EM_only_args <- c("EM_reltol", "uniroot_tolerance", "optimize_tolerance")
+
+  if (method == "MLE") {
+    passed_EM_args <- EM_only_args[!c(
+      missing(EM_reltol),
+      missing(uniroot_tolerance),
+      missing(optimize_tolerance)
+    )]
+    if (length(passed_EM_args) > 0) {
+      warning(paste0("The following arguments are ignored when method = \"MLE\": ",
+                     paste(passed_EM_args, collapse = ", ")))
     }
   }
+  if (method == "EM") {
+    passed_MLE_args <- MLE_only_args[!c(
+      missing(MLE_optimization_method),
+      missing(MLE_reltol)
+    )]
+    if (length(passed_MLE_args) > 0) {
+      warning(paste0("The following arguments are ignored when method = \"EM\": ",
+                     paste(passed_MLE_args, collapse = ", ")))
+    }
+  }
+
+  # Warning if MLE_reltol is set but MLE_optimization_method is fletcher_powell:
+  if (method == "MLE" && MLE_optimization_method == "fletcher_powell" && !missing(MLE_reltol)) {
+    warning("'MLE_reltol' is ignored when MLE_optimization_method = \"fletcher_powell\". ",
+            "Its convergence tolerance is fixed at .Machine$double.eps^(2/3).")
+  }
+
+  # Catch any unexpected arguments passed via '...'
+  # '...' is required by R's S3 dispatch system for stppm.sth to receive
+  # arguments passed to the generic stppm(). However, all valid arguments
+  # are explicitly declared above, so any extra arguments are caught here.
+  dots <- list(...)
+  if (length(dots) > 0) {
+    stop(paste0("unused arguments: ", paste(names(dots), collapse = ", ")))
+  }
+
 
   ###---/// Initial values ///---####
 
@@ -139,8 +236,8 @@ stppm.sth <- function(pattern, method = c("MLE", "EM", "INLA"),
                                                 initval_internal = initval_internal,
                                                 max_iter = max_iter,
                                                 verbose  = verbose,
-                                                optimization_method = MLE_optimization_method,
-                                                ...),
+                                                MLE_optimization_method = MLE_optimization_method,
+                                                MLE_reltol = MLE_reltol),
                             "EM"   = .stppm_EM(t        = pattern$t,
                                                x        = pattern$x,
                                                y        = pattern$y,
@@ -150,8 +247,10 @@ stppm.sth <- function(pattern, method = c("MLE", "EM", "INLA"),
                                                bound_Y1 = bound_Y1, bound_Y2 = bound_Y2,
                                                initval_internal = initval_internal,
                                                max_iter = max_iter,
-                                               verbose  = verbose,
-                                               ...),
+                                               verbose = verbose,
+                                               EM_reltol = EM_reltol,
+                                               uniroot_tolerance = uniroot_tolerance,
+                                               optimize_tolerance = optimize_tolerance),
                             "INLA" = stop("INLA is not yet implemented.")
   )
 
