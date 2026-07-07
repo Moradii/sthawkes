@@ -46,9 +46,24 @@ planned for future releases.
 
 ## Installation
 
+### Prerequisites
+
+This package requires compilation of C++ code.
+
+- **Windows:** download and install Rtools from [here](https://cran.r-project.org/bin/windows/Rtools/), then restart R.
+- **macOS:** install the Xcode Command Line Tools (`xcode-select --install` in a terminal).
+- **Linux:** a C++ compiler (e.g. `g++`) is typically available by default.
+
+### Install from GitHub
+
 ```r
-# Install from GitHub (requires remotes):
+# Using remotes:
+install.packages("remotes")
 remotes::install_github("Moradii/sthawkes")
+
+# Or using pak:
+install.packages("pak")
+pak::pkg_install("Moradii/sthawkes")
 ```
 
 A CRAN submission is planned for a future release.
